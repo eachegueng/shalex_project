@@ -1,0 +1,8 @@
+[?] F1: El inventario empieza con prendas sueltas y paquetes de igual valor.
+coin inicial = 4?
+coin paquetes = 3?
+coin valor = 2?
+coin total = 0?
+total = inicial + paquetes * valor?  [?] F2: Solo las prendas de los paquetes se multiplican.
+[?] F3: Mostrar el inventario completo una sola vez.
+flag(total)?

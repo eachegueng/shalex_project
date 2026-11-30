@@ -1,0 +1,23 @@
+[??]
+M1: Se mide la distancia dos veces y se acumulan puntos.
+Superar la meta da diez puntos, igualarla o quedar por debajo da uno.
+[??]
+star avance = 2.75?
+star meta = 5.0?
+star distancia = 0.0?
+coin puntos = 0?
+[?] M2: La primera medición duplica el avance.
+distancia = avance * 2?
+mushroom (distancia > meta) [
+    puntos = puntos + 10?
+] poison [
+    puntos = puntos + 1?
+]
+flag(puntos)?
+distancia = distancia - 0.5?  [?] M3: La segunda medición cae justo en la meta.
+mushroom (distancia > meta) [
+    puntos = puntos + 10?
+] poison [
+    puntos = puntos + 1?
+]
+flag(puntos)?

@@ -1,0 +1,1576 @@
+Grammar
+
+    0 $accept: programa $end
+
+    1 programa: lista_instrucciones
+
+    2 lista_instrucciones: lista_instrucciones instruccion
+    3                    | instruccion
+
+    4 instruccion: declaracion
+    5            | asignacion
+    6            | condicional
+    7            | ciclo
+    8            | lectura
+    9            | escritura
+   10            | TOKEN_COMMENT_LINE
+   11            | TOKEN_COMMENT_MULTI
+   12            | TOKEN_PIPE TOKEN_ID '?'
+   13            | error '?'
+
+   14 declaracion: TOKEN_COIN TOKEN_ID '=' TOKEN_NUM_INT '?'
+   15            | TOKEN_STAR TOKEN_ID '=' TOKEN_NUM_FLOAT '?'
+   16            | TOKEN_PLAYER TOKEN_ID '=' TOKEN_STRING '?'
+
+   17 asignacion: TOKEN_ID '=' expresion '?'
+
+   18 asignacion_sin_q: TOKEN_ID '=' expresion
+
+   19 condicional: TOKEN_MUSHROOM '(' condicion ')' '[' lista_instrucciones ']' bloques_alternativos
+
+   20 bloques_alternativos: /* empty */
+   21                     | TOKEN_POISON '[' lista_instrucciones ']'
+   22                     | TOKEN_POISON instruccion
+   23                     | TOKEN_ONEUP '(' condicion ')' '[' lista_instrucciones ']' bloques_alternativos
+
+   24 ciclo: TOKEN_WARP '(' condicion ')' '[' lista_instrucciones ']'
+   25      | TOKEN_LEVEL '(' declaracion condicion '?' asignacion_sin_q ')' '[' lista_instrucciones ']'
+   26      | TOKEN_LEVEL '(' declaracion condicion '?' asignacion ')' '[' lista_instrucciones ']'
+
+   27 lectura: TOKEN_BOX '(' TOKEN_ID ')' '?'
+
+   28 escritura: TOKEN_FLAG '(' expresion ')' '?'
+
+   29 condicion: expresion TOKEN_LEQ expresion
+   30          | expresion TOKEN_GEQ expresion
+   31          | expresion TOKEN_EQ expresion
+   32          | expresion TOKEN_NEQ expresion
+   33          | expresion '<' expresion
+   34          | expresion '>' expresion
+
+   35 expresion: expresion '+' termino
+   36          | expresion '-' termino
+   37          | termino
+
+   38 termino: termino '*' factor
+   39        | termino '/' factor
+   40        | factor
+
+   41 factor: '(' expresion ')'
+   42       | TOKEN_ID
+   43       | TOKEN_NUM_INT
+   44       | TOKEN_NUM_FLOAT
+   45       | TOKEN_BOOL_LITERAL
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+'(' (40) 19 23 24 25 26 27 28 41
+')' (41) 19 23 24 25 26 27 28 41
+'*' (42) 38
+'+' (43) 35
+'-' (45) 36
+'/' (47) 39
+'<' (60) 33
+'=' (61) 14 15 16 17 18
+'>' (62) 34
+'?' (63) 12 13 14 15 16 17 25 26 27 28
+'[' (91) 19 21 23 24 25 26
+']' (93) 19 21 23 24 25 26
+error (256) 13
+TOKEN_COIN (258) 14
+TOKEN_STAR (259) 15
+TOKEN_PLAYER (260) 16
+TOKEN_MUSHROOM (261) 19
+TOKEN_ONEUP (262) 23
+TOKEN_POISON (263) 21 22
+TOKEN_WARP (264) 24
+TOKEN_LEVEL (265) 25 26
+TOKEN_BOX (266) 27
+TOKEN_FLAG (267) 28
+TOKEN_PIPE (268) 12
+TOKEN_EQ (269) 31
+TOKEN_NEQ (270) 32
+TOKEN_LEQ (271) 29
+TOKEN_GEQ (272) 30
+TOKEN_ID (273) 12 14 15 16 17 18 27 42
+TOKEN_STRING (274) 16
+TOKEN_COMMENT_LINE (275) 10
+TOKEN_COMMENT_MULTI (276) 11
+TOKEN_NUM_INT (277) 14 43
+TOKEN_NUM_FLOAT (278) 15 44
+TOKEN_BOOL_LITERAL (279) 45
+
+
+Nonterminals, with rules where they appear
+
+$accept (37)
+    on left: 0
+programa (38)
+    on left: 1, on right: 0
+lista_instrucciones (39)
+    on left: 2 3, on right: 1 2 19 21 23 24 25 26
+instruccion (40)
+    on left: 4 5 6 7 8 9 10 11 12 13, on right: 2 3 22
+declaracion (41)
+    on left: 14 15 16, on right: 4 25 26
+asignacion (42)
+    on left: 17, on right: 5 26
+asignacion_sin_q (43)
+    on left: 18, on right: 25
+condicional (44)
+    on left: 19, on right: 6
+bloques_alternativos (45)
+    on left: 20 21 22 23, on right: 19 23
+ciclo (46)
+    on left: 24 25 26, on right: 7
+lectura (47)
+    on left: 27, on right: 8
+escritura (48)
+    on left: 28, on right: 9
+condicion (49)
+    on left: 29 30 31 32 33 34, on right: 19 23 24 25 26
+expresion (50)
+    on left: 35 36 37, on right: 17 18 28 29 30 31 32 33 34 35 36 41
+termino (51)
+    on left: 38 39 40, on right: 35 36 37 38 39
+factor (52)
+    on left: 41 42 43 44 45, on right: 38 39 40
+
+
+state 0
+
+    0 $accept: . programa $end
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+
+    programa             go to state 14
+    lista_instrucciones  go to state 15
+    instruccion          go to state 16
+    declaracion          go to state 17
+    asignacion           go to state 18
+    condicional          go to state 19
+    ciclo                go to state 20
+    lectura              go to state 21
+    escritura            go to state 22
+
+
+state 1
+
+   13 instruccion: error . '?'
+
+    '?'  shift, and go to state 23
+
+
+state 2
+
+   14 declaracion: TOKEN_COIN . TOKEN_ID '=' TOKEN_NUM_INT '?'
+
+    TOKEN_ID  shift, and go to state 24
+
+
+state 3
+
+   15 declaracion: TOKEN_STAR . TOKEN_ID '=' TOKEN_NUM_FLOAT '?'
+
+    TOKEN_ID  shift, and go to state 25
+
+
+state 4
+
+   16 declaracion: TOKEN_PLAYER . TOKEN_ID '=' TOKEN_STRING '?'
+
+    TOKEN_ID  shift, and go to state 26
+
+
+state 5
+
+   19 condicional: TOKEN_MUSHROOM . '(' condicion ')' '[' lista_instrucciones ']' bloques_alternativos
+
+    '('  shift, and go to state 27
+
+
+state 6
+
+   24 ciclo: TOKEN_WARP . '(' condicion ')' '[' lista_instrucciones ']'
+
+    '('  shift, and go to state 28
+
+
+state 7
+
+   25 ciclo: TOKEN_LEVEL . '(' declaracion condicion '?' asignacion_sin_q ')' '[' lista_instrucciones ']'
+   26      | TOKEN_LEVEL . '(' declaracion condicion '?' asignacion ')' '[' lista_instrucciones ']'
+
+    '('  shift, and go to state 29
+
+
+state 8
+
+   27 lectura: TOKEN_BOX . '(' TOKEN_ID ')' '?'
+
+    '('  shift, and go to state 30
+
+
+state 9
+
+   28 escritura: TOKEN_FLAG . '(' expresion ')' '?'
+
+    '('  shift, and go to state 31
+
+
+state 10
+
+   12 instruccion: TOKEN_PIPE . TOKEN_ID '?'
+
+    TOKEN_ID  shift, and go to state 32
+
+
+state 11
+
+   17 asignacion: TOKEN_ID . '=' expresion '?'
+
+    '='  shift, and go to state 33
+
+
+state 12
+
+   10 instruccion: TOKEN_COMMENT_LINE .
+
+    $default  reduce using rule 10 (instruccion)
+
+
+state 13
+
+   11 instruccion: TOKEN_COMMENT_MULTI .
+
+    $default  reduce using rule 11 (instruccion)
+
+
+state 14
+
+    0 $accept: programa . $end
+
+    $end  shift, and go to state 34
+
+
+state 15
+
+    1 programa: lista_instrucciones .
+    2 lista_instrucciones: lista_instrucciones . instruccion
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+
+    $end  reduce using rule 1 (programa)
+
+    instruccion  go to state 35
+    declaracion  go to state 17
+    asignacion   go to state 18
+    condicional  go to state 19
+    ciclo        go to state 20
+    lectura      go to state 21
+    escritura    go to state 22
+
+
+state 16
+
+    3 lista_instrucciones: instruccion .
+
+    $default  reduce using rule 3 (lista_instrucciones)
+
+
+state 17
+
+    4 instruccion: declaracion .
+
+    $default  reduce using rule 4 (instruccion)
+
+
+state 18
+
+    5 instruccion: asignacion .
+
+    $default  reduce using rule 5 (instruccion)
+
+
+state 19
+
+    6 instruccion: condicional .
+
+    $default  reduce using rule 6 (instruccion)
+
+
+state 20
+
+    7 instruccion: ciclo .
+
+    $default  reduce using rule 7 (instruccion)
+
+
+state 21
+
+    8 instruccion: lectura .
+
+    $default  reduce using rule 8 (instruccion)
+
+
+state 22
+
+    9 instruccion: escritura .
+
+    $default  reduce using rule 9 (instruccion)
+
+
+state 23
+
+   13 instruccion: error '?' .
+
+    $default  reduce using rule 13 (instruccion)
+
+
+state 24
+
+   14 declaracion: TOKEN_COIN TOKEN_ID . '=' TOKEN_NUM_INT '?'
+
+    '='  shift, and go to state 36
+
+
+state 25
+
+   15 declaracion: TOKEN_STAR TOKEN_ID . '=' TOKEN_NUM_FLOAT '?'
+
+    '='  shift, and go to state 37
+
+
+state 26
+
+   16 declaracion: TOKEN_PLAYER TOKEN_ID . '=' TOKEN_STRING '?'
+
+    '='  shift, and go to state 38
+
+
+state 27
+
+   19 condicional: TOKEN_MUSHROOM '(' . condicion ')' '[' lista_instrucciones ']' bloques_alternativos
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    condicion  go to state 44
+    expresion  go to state 45
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 28
+
+   24 ciclo: TOKEN_WARP '(' . condicion ')' '[' lista_instrucciones ']'
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    condicion  go to state 48
+    expresion  go to state 45
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 29
+
+   25 ciclo: TOKEN_LEVEL '(' . declaracion condicion '?' asignacion_sin_q ')' '[' lista_instrucciones ']'
+   26      | TOKEN_LEVEL '(' . declaracion condicion '?' asignacion ')' '[' lista_instrucciones ']'
+
+    TOKEN_COIN    shift, and go to state 2
+    TOKEN_STAR    shift, and go to state 3
+    TOKEN_PLAYER  shift, and go to state 4
+
+    declaracion  go to state 49
+
+
+state 30
+
+   27 lectura: TOKEN_BOX '(' . TOKEN_ID ')' '?'
+
+    TOKEN_ID  shift, and go to state 50
+
+
+state 31
+
+   28 escritura: TOKEN_FLAG '(' . expresion ')' '?'
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 51
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 32
+
+   12 instruccion: TOKEN_PIPE TOKEN_ID . '?'
+
+    '?'  shift, and go to state 52
+
+
+state 33
+
+   17 asignacion: TOKEN_ID '=' . expresion '?'
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 53
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 34
+
+    0 $accept: programa $end .
+
+    $default  accept
+
+
+state 35
+
+    2 lista_instrucciones: lista_instrucciones instruccion .
+
+    $default  reduce using rule 2 (lista_instrucciones)
+
+
+state 36
+
+   14 declaracion: TOKEN_COIN TOKEN_ID '=' . TOKEN_NUM_INT '?'
+
+    TOKEN_NUM_INT  shift, and go to state 54
+
+
+state 37
+
+   15 declaracion: TOKEN_STAR TOKEN_ID '=' . TOKEN_NUM_FLOAT '?'
+
+    TOKEN_NUM_FLOAT  shift, and go to state 55
+
+
+state 38
+
+   16 declaracion: TOKEN_PLAYER TOKEN_ID '=' . TOKEN_STRING '?'
+
+    TOKEN_STRING  shift, and go to state 56
+
+
+state 39
+
+   42 factor: TOKEN_ID .
+
+    $default  reduce using rule 42 (factor)
+
+
+state 40
+
+   43 factor: TOKEN_NUM_INT .
+
+    $default  reduce using rule 43 (factor)
+
+
+state 41
+
+   44 factor: TOKEN_NUM_FLOAT .
+
+    $default  reduce using rule 44 (factor)
+
+
+state 42
+
+   45 factor: TOKEN_BOOL_LITERAL .
+
+    $default  reduce using rule 45 (factor)
+
+
+state 43
+
+   41 factor: '(' . expresion ')'
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 57
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 44
+
+   19 condicional: TOKEN_MUSHROOM '(' condicion . ')' '[' lista_instrucciones ']' bloques_alternativos
+
+    ')'  shift, and go to state 58
+
+
+state 45
+
+   29 condicion: expresion . TOKEN_LEQ expresion
+   30          | expresion . TOKEN_GEQ expresion
+   31          | expresion . TOKEN_EQ expresion
+   32          | expresion . TOKEN_NEQ expresion
+   33          | expresion . '<' expresion
+   34          | expresion . '>' expresion
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    TOKEN_EQ   shift, and go to state 59
+    TOKEN_NEQ  shift, and go to state 60
+    TOKEN_LEQ  shift, and go to state 61
+    TOKEN_GEQ  shift, and go to state 62
+    '<'        shift, and go to state 63
+    '>'        shift, and go to state 64
+    '+'        shift, and go to state 65
+    '-'        shift, and go to state 66
+
+
+state 46
+
+   37 expresion: termino .
+   38 termino: termino . '*' factor
+   39        | termino . '/' factor
+
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+
+    $default  reduce using rule 37 (expresion)
+
+
+state 47
+
+   40 termino: factor .
+
+    $default  reduce using rule 40 (termino)
+
+
+state 48
+
+   24 ciclo: TOKEN_WARP '(' condicion . ')' '[' lista_instrucciones ']'
+
+    ')'  shift, and go to state 69
+
+
+state 49
+
+   25 ciclo: TOKEN_LEVEL '(' declaracion . condicion '?' asignacion_sin_q ')' '[' lista_instrucciones ']'
+   26      | TOKEN_LEVEL '(' declaracion . condicion '?' asignacion ')' '[' lista_instrucciones ']'
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    condicion  go to state 70
+    expresion  go to state 45
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 50
+
+   27 lectura: TOKEN_BOX '(' TOKEN_ID . ')' '?'
+
+    ')'  shift, and go to state 71
+
+
+state 51
+
+   28 escritura: TOKEN_FLAG '(' expresion . ')' '?'
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    ')'  shift, and go to state 72
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+
+state 52
+
+   12 instruccion: TOKEN_PIPE TOKEN_ID '?' .
+
+    $default  reduce using rule 12 (instruccion)
+
+
+state 53
+
+   17 asignacion: TOKEN_ID '=' expresion . '?'
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    '?'  shift, and go to state 73
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+
+state 54
+
+   14 declaracion: TOKEN_COIN TOKEN_ID '=' TOKEN_NUM_INT . '?'
+
+    '?'  shift, and go to state 74
+
+
+state 55
+
+   15 declaracion: TOKEN_STAR TOKEN_ID '=' TOKEN_NUM_FLOAT . '?'
+
+    '?'  shift, and go to state 75
+
+
+state 56
+
+   16 declaracion: TOKEN_PLAYER TOKEN_ID '=' TOKEN_STRING . '?'
+
+    '?'  shift, and go to state 76
+
+
+state 57
+
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+   41 factor: '(' expresion . ')'
+
+    ')'  shift, and go to state 77
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+
+state 58
+
+   19 condicional: TOKEN_MUSHROOM '(' condicion ')' . '[' lista_instrucciones ']' bloques_alternativos
+
+    '['  shift, and go to state 78
+
+
+state 59
+
+   31 condicion: expresion TOKEN_EQ . expresion
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 79
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 60
+
+   32 condicion: expresion TOKEN_NEQ . expresion
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 80
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 61
+
+   29 condicion: expresion TOKEN_LEQ . expresion
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 81
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 62
+
+   30 condicion: expresion TOKEN_GEQ . expresion
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 82
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 63
+
+   33 condicion: expresion '<' . expresion
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 83
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 64
+
+   34 condicion: expresion '>' . expresion
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 84
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 65
+
+   35 expresion: expresion '+' . termino
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    termino  go to state 85
+    factor   go to state 47
+
+
+state 66
+
+   36 expresion: expresion '-' . termino
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    termino  go to state 86
+    factor   go to state 47
+
+
+state 67
+
+   38 termino: termino '*' . factor
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    factor  go to state 87
+
+
+state 68
+
+   39 termino: termino '/' . factor
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    factor  go to state 88
+
+
+state 69
+
+   24 ciclo: TOKEN_WARP '(' condicion ')' . '[' lista_instrucciones ']'
+
+    '['  shift, and go to state 89
+
+
+state 70
+
+   25 ciclo: TOKEN_LEVEL '(' declaracion condicion . '?' asignacion_sin_q ')' '[' lista_instrucciones ']'
+   26      | TOKEN_LEVEL '(' declaracion condicion . '?' asignacion ')' '[' lista_instrucciones ']'
+
+    '?'  shift, and go to state 90
+
+
+state 71
+
+   27 lectura: TOKEN_BOX '(' TOKEN_ID ')' . '?'
+
+    '?'  shift, and go to state 91
+
+
+state 72
+
+   28 escritura: TOKEN_FLAG '(' expresion ')' . '?'
+
+    '?'  shift, and go to state 92
+
+
+state 73
+
+   17 asignacion: TOKEN_ID '=' expresion '?' .
+
+    $default  reduce using rule 17 (asignacion)
+
+
+state 74
+
+   14 declaracion: TOKEN_COIN TOKEN_ID '=' TOKEN_NUM_INT '?' .
+
+    $default  reduce using rule 14 (declaracion)
+
+
+state 75
+
+   15 declaracion: TOKEN_STAR TOKEN_ID '=' TOKEN_NUM_FLOAT '?' .
+
+    $default  reduce using rule 15 (declaracion)
+
+
+state 76
+
+   16 declaracion: TOKEN_PLAYER TOKEN_ID '=' TOKEN_STRING '?' .
+
+    $default  reduce using rule 16 (declaracion)
+
+
+state 77
+
+   41 factor: '(' expresion ')' .
+
+    $default  reduce using rule 41 (factor)
+
+
+state 78
+
+   19 condicional: TOKEN_MUSHROOM '(' condicion ')' '[' . lista_instrucciones ']' bloques_alternativos
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+
+    lista_instrucciones  go to state 93
+    instruccion          go to state 16
+    declaracion          go to state 17
+    asignacion           go to state 18
+    condicional          go to state 19
+    ciclo                go to state 20
+    lectura              go to state 21
+    escritura            go to state 22
+
+
+state 79
+
+   31 condicion: expresion TOKEN_EQ expresion .
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+    $default  reduce using rule 31 (condicion)
+
+
+state 80
+
+   32 condicion: expresion TOKEN_NEQ expresion .
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+    $default  reduce using rule 32 (condicion)
+
+
+state 81
+
+   29 condicion: expresion TOKEN_LEQ expresion .
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+    $default  reduce using rule 29 (condicion)
+
+
+state 82
+
+   30 condicion: expresion TOKEN_GEQ expresion .
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+    $default  reduce using rule 30 (condicion)
+
+
+state 83
+
+   33 condicion: expresion '<' expresion .
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+    $default  reduce using rule 33 (condicion)
+
+
+state 84
+
+   34 condicion: expresion '>' expresion .
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+    $default  reduce using rule 34 (condicion)
+
+
+state 85
+
+   35 expresion: expresion '+' termino .
+   38 termino: termino . '*' factor
+   39        | termino . '/' factor
+
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+
+    $default  reduce using rule 35 (expresion)
+
+
+state 86
+
+   36 expresion: expresion '-' termino .
+   38 termino: termino . '*' factor
+   39        | termino . '/' factor
+
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+
+    $default  reduce using rule 36 (expresion)
+
+
+state 87
+
+   38 termino: termino '*' factor .
+
+    $default  reduce using rule 38 (termino)
+
+
+state 88
+
+   39 termino: termino '/' factor .
+
+    $default  reduce using rule 39 (termino)
+
+
+state 89
+
+   24 ciclo: TOKEN_WARP '(' condicion ')' '[' . lista_instrucciones ']'
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+
+    lista_instrucciones  go to state 94
+    instruccion          go to state 16
+    declaracion          go to state 17
+    asignacion           go to state 18
+    condicional          go to state 19
+    ciclo                go to state 20
+    lectura              go to state 21
+    escritura            go to state 22
+
+
+state 90
+
+   25 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' . asignacion_sin_q ')' '[' lista_instrucciones ']'
+   26      | TOKEN_LEVEL '(' declaracion condicion '?' . asignacion ')' '[' lista_instrucciones ']'
+
+    TOKEN_ID  shift, and go to state 95
+
+    asignacion        go to state 96
+    asignacion_sin_q  go to state 97
+
+
+state 91
+
+   27 lectura: TOKEN_BOX '(' TOKEN_ID ')' '?' .
+
+    $default  reduce using rule 27 (lectura)
+
+
+state 92
+
+   28 escritura: TOKEN_FLAG '(' expresion ')' '?' .
+
+    $default  reduce using rule 28 (escritura)
+
+
+state 93
+
+    2 lista_instrucciones: lista_instrucciones . instruccion
+   19 condicional: TOKEN_MUSHROOM '(' condicion ')' '[' lista_instrucciones . ']' bloques_alternativos
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+    ']'                  shift, and go to state 98
+
+    instruccion  go to state 35
+    declaracion  go to state 17
+    asignacion   go to state 18
+    condicional  go to state 19
+    ciclo        go to state 20
+    lectura      go to state 21
+    escritura    go to state 22
+
+
+state 94
+
+    2 lista_instrucciones: lista_instrucciones . instruccion
+   24 ciclo: TOKEN_WARP '(' condicion ')' '[' lista_instrucciones . ']'
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+    ']'                  shift, and go to state 99
+
+    instruccion  go to state 35
+    declaracion  go to state 17
+    asignacion   go to state 18
+    condicional  go to state 19
+    ciclo        go to state 20
+    lectura      go to state 21
+    escritura    go to state 22
+
+
+state 95
+
+   17 asignacion: TOKEN_ID . '=' expresion '?'
+   18 asignacion_sin_q: TOKEN_ID . '=' expresion
+
+    '='  shift, and go to state 100
+
+
+state 96
+
+   26 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion . ')' '[' lista_instrucciones ']'
+
+    ')'  shift, and go to state 101
+
+
+state 97
+
+   25 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion_sin_q . ')' '[' lista_instrucciones ']'
+
+    ')'  shift, and go to state 102
+
+
+state 98
+
+   19 condicional: TOKEN_MUSHROOM '(' condicion ')' '[' lista_instrucciones ']' . bloques_alternativos
+
+    TOKEN_ONEUP   shift, and go to state 103
+    TOKEN_POISON  shift, and go to state 104
+
+    $default  reduce using rule 20 (bloques_alternativos)
+
+    bloques_alternativos  go to state 105
+
+
+state 99
+
+   24 ciclo: TOKEN_WARP '(' condicion ')' '[' lista_instrucciones ']' .
+
+    $default  reduce using rule 24 (ciclo)
+
+
+state 100
+
+   17 asignacion: TOKEN_ID '=' . expresion '?'
+   18 asignacion_sin_q: TOKEN_ID '=' . expresion
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    expresion  go to state 106
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 101
+
+   26 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion ')' . '[' lista_instrucciones ']'
+
+    '['  shift, and go to state 107
+
+
+state 102
+
+   25 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion_sin_q ')' . '[' lista_instrucciones ']'
+
+    '['  shift, and go to state 108
+
+
+state 103
+
+   23 bloques_alternativos: TOKEN_ONEUP . '(' condicion ')' '[' lista_instrucciones ']' bloques_alternativos
+
+    '('  shift, and go to state 109
+
+
+state 104
+
+   21 bloques_alternativos: TOKEN_POISON . '[' lista_instrucciones ']'
+   22                     | TOKEN_POISON . instruccion
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+    '['                  shift, and go to state 110
+
+    instruccion  go to state 111
+    declaracion  go to state 17
+    asignacion   go to state 18
+    condicional  go to state 19
+    ciclo        go to state 20
+    lectura      go to state 21
+    escritura    go to state 22
+
+
+state 105
+
+   19 condicional: TOKEN_MUSHROOM '(' condicion ')' '[' lista_instrucciones ']' bloques_alternativos .
+
+    $default  reduce using rule 19 (condicional)
+
+
+state 106
+
+   17 asignacion: TOKEN_ID '=' expresion . '?'
+   18 asignacion_sin_q: TOKEN_ID '=' expresion .
+   35 expresion: expresion . '+' termino
+   36          | expresion . '-' termino
+
+    '?'  shift, and go to state 73
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+
+    $default  reduce using rule 18 (asignacion_sin_q)
+
+
+state 107
+
+   26 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion ')' '[' . lista_instrucciones ']'
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+
+    lista_instrucciones  go to state 112
+    instruccion          go to state 16
+    declaracion          go to state 17
+    asignacion           go to state 18
+    condicional          go to state 19
+    ciclo                go to state 20
+    lectura              go to state 21
+    escritura            go to state 22
+
+
+state 108
+
+   25 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion_sin_q ')' '[' . lista_instrucciones ']'
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+
+    lista_instrucciones  go to state 113
+    instruccion          go to state 16
+    declaracion          go to state 17
+    asignacion           go to state 18
+    condicional          go to state 19
+    ciclo                go to state 20
+    lectura              go to state 21
+    escritura            go to state 22
+
+
+state 109
+
+   23 bloques_alternativos: TOKEN_ONEUP '(' . condicion ')' '[' lista_instrucciones ']' bloques_alternativos
+
+    TOKEN_ID            shift, and go to state 39
+    TOKEN_NUM_INT       shift, and go to state 40
+    TOKEN_NUM_FLOAT     shift, and go to state 41
+    TOKEN_BOOL_LITERAL  shift, and go to state 42
+    '('                 shift, and go to state 43
+
+    condicion  go to state 114
+    expresion  go to state 45
+    termino    go to state 46
+    factor     go to state 47
+
+
+state 110
+
+   21 bloques_alternativos: TOKEN_POISON '[' . lista_instrucciones ']'
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+
+    lista_instrucciones  go to state 115
+    instruccion          go to state 16
+    declaracion          go to state 17
+    asignacion           go to state 18
+    condicional          go to state 19
+    ciclo                go to state 20
+    lectura              go to state 21
+    escritura            go to state 22
+
+
+state 111
+
+   22 bloques_alternativos: TOKEN_POISON instruccion .
+
+    $default  reduce using rule 22 (bloques_alternativos)
+
+
+state 112
+
+    2 lista_instrucciones: lista_instrucciones . instruccion
+   26 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion ')' '[' lista_instrucciones . ']'
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+    ']'                  shift, and go to state 116
+
+    instruccion  go to state 35
+    declaracion  go to state 17
+    asignacion   go to state 18
+    condicional  go to state 19
+    ciclo        go to state 20
+    lectura      go to state 21
+    escritura    go to state 22
+
+
+state 113
+
+    2 lista_instrucciones: lista_instrucciones . instruccion
+   25 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion_sin_q ')' '[' lista_instrucciones . ']'
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+    ']'                  shift, and go to state 117
+
+    instruccion  go to state 35
+    declaracion  go to state 17
+    asignacion   go to state 18
+    condicional  go to state 19
+    ciclo        go to state 20
+    lectura      go to state 21
+    escritura    go to state 22
+
+
+state 114
+
+   23 bloques_alternativos: TOKEN_ONEUP '(' condicion . ')' '[' lista_instrucciones ']' bloques_alternativos
+
+    ')'  shift, and go to state 118
+
+
+state 115
+
+    2 lista_instrucciones: lista_instrucciones . instruccion
+   21 bloques_alternativos: TOKEN_POISON '[' lista_instrucciones . ']'
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+    ']'                  shift, and go to state 119
+
+    instruccion  go to state 35
+    declaracion  go to state 17
+    asignacion   go to state 18
+    condicional  go to state 19
+    ciclo        go to state 20
+    lectura      go to state 21
+    escritura    go to state 22
+
+
+state 116
+
+   26 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion ')' '[' lista_instrucciones ']' .
+
+    $default  reduce using rule 26 (ciclo)
+
+
+state 117
+
+   25 ciclo: TOKEN_LEVEL '(' declaracion condicion '?' asignacion_sin_q ')' '[' lista_instrucciones ']' .
+
+    $default  reduce using rule 25 (ciclo)
+
+
+state 118
+
+   23 bloques_alternativos: TOKEN_ONEUP '(' condicion ')' . '[' lista_instrucciones ']' bloques_alternativos
+
+    '['  shift, and go to state 120
+
+
+state 119
+
+   21 bloques_alternativos: TOKEN_POISON '[' lista_instrucciones ']' .
+
+    $default  reduce using rule 21 (bloques_alternativos)
+
+
+state 120
+
+   23 bloques_alternativos: TOKEN_ONEUP '(' condicion ')' '[' . lista_instrucciones ']' bloques_alternativos
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+
+    lista_instrucciones  go to state 121
+    instruccion          go to state 16
+    declaracion          go to state 17
+    asignacion           go to state 18
+    condicional          go to state 19
+    ciclo                go to state 20
+    lectura              go to state 21
+    escritura            go to state 22
+
+
+state 121
+
+    2 lista_instrucciones: lista_instrucciones . instruccion
+   23 bloques_alternativos: TOKEN_ONEUP '(' condicion ')' '[' lista_instrucciones . ']' bloques_alternativos
+
+    error                shift, and go to state 1
+    TOKEN_COIN           shift, and go to state 2
+    TOKEN_STAR           shift, and go to state 3
+    TOKEN_PLAYER         shift, and go to state 4
+    TOKEN_MUSHROOM       shift, and go to state 5
+    TOKEN_WARP           shift, and go to state 6
+    TOKEN_LEVEL          shift, and go to state 7
+    TOKEN_BOX            shift, and go to state 8
+    TOKEN_FLAG           shift, and go to state 9
+    TOKEN_PIPE           shift, and go to state 10
+    TOKEN_ID             shift, and go to state 11
+    TOKEN_COMMENT_LINE   shift, and go to state 12
+    TOKEN_COMMENT_MULTI  shift, and go to state 13
+    ']'                  shift, and go to state 122
+
+    instruccion  go to state 35
+    declaracion  go to state 17
+    asignacion   go to state 18
+    condicional  go to state 19
+    ciclo        go to state 20
+    lectura      go to state 21
+    escritura    go to state 22
+
+
+state 122
+
+   23 bloques_alternativos: TOKEN_ONEUP '(' condicion ')' '[' lista_instrucciones ']' . bloques_alternativos
+
+    TOKEN_ONEUP   shift, and go to state 103
+    TOKEN_POISON  shift, and go to state 104
+
+    $default  reduce using rule 20 (bloques_alternativos)
+
+    bloques_alternativos  go to state 123
+
+
+state 123
+
+   23 bloques_alternativos: TOKEN_ONEUP '(' condicion ')' '[' lista_instrucciones ']' bloques_alternativos .
+
+    $default  reduce using rule 23 (bloques_alternativos)
